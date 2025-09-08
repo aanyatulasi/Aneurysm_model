@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md p-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">Welcome to Aneurysm Detection System</h2>
+    
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-blue-50 p-6 rounded-lg">
+            <div class="text-blue-600 text-4xl mb-4">
+                <i class="fas fa-upload"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Upload Scans</h3>
+            <p class="text-gray-600">Upload DICOM or NIfTI files for analysis.</p>
+            <a href="/upload" class="text-blue-600 hover:underline mt-4 inline-block">Get Started →</a>
+        </div>
+        
+        <div class="bg-green-50 p-6 rounded-lg">
+            <div class="text-green-600 text-4xl mb-4">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">View Results</h3>
+            <p class="text-gray-600">Analyze detection results and view detailed reports.</p>
+            <a href="/results" class="text-green-600 hover:underline mt-4 inline-block">View Results →</a>
+        </div>
+        
+        <div class="bg-purple-50 p-6 rounded-lg">
+            <div class="text-purple-600 text-4xl mb-4">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Learn More</h3>
+            <p class="text-gray-600">Understand how our detection system works.</p>
+            <a href="/about" class="text-purple-600 hover:underline mt-4 inline-block">Learn More →</a>
+        </div>
+    </div>
+    
+    <div class="bg-gray-50 p-6 rounded-lg">
+        <h3 class="text-xl font-semibold mb-4">Quick Start Guide</h3>
+        <ol class="list-decimal list-inside space-y-2 text-gray-700">
+            <li>Upload your DICOM or NIfTI scans using the upload page</li>
+            <li>Our system will process the images using advanced algorithms</li>
+            <li>View and analyze the detection results</li>
+            <li>Export reports for further analysis</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

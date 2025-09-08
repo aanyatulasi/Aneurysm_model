@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md p-8">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">Analysis Results</h2>
+        <div class="flex space-x-3">
+            <button class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <i class="fas fa-download mr-2"></i>
+                Export Report
+            </button>
+            <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <i class="fas fa-redo mr-2"></i>
+                Process New Scan
+            </button>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        <div class="bg-blue-50 p-4 rounded-lg">
+            <p class="text-sm font-medium text-gray-500">Total Aneurysms</p>
+            <p class="text-3xl font-bold text-blue-600">3</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+            <p class="text-sm font-medium text-gray-500">Confidence</p>
+            <p class="text-3xl font-bold text-green-600">94.5%</p>
+        </div>
+        <div class="bg-yellow-50 p-4 rounded-lg">
+            <p class="text-sm font-medium text-gray-500">Processing Time</p>
+            <p class="text-3xl font-bold text-yellow-600">2.3s</p>
+        </div>
+        <div class="bg-purple-50 p-4 rounded-lg">
+            <p class="text-sm font-medium text-gray-500">Scan Type</p>
+            <p class="text-3xl font-bold text-purple-600">DICOM</p>
+        </div>
+    </div>
+
+    <!-- Image Comparison -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">Original Scan</h3>
+            <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-md overflow-hidden flex items-center justify-center">
+                <img src="https://via.placeholder.com/800x600?text=Original+Scan" alt="Original Scan" class="max-w-full max-h-96 object-contain">
+            </div>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">Detected Aneurysms</h3>
+            <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-md overflow-hidden flex items-center justify-center">
+                <img src="https://via.placeholder.com/800x600?text=Detected+Aneurysms" alt="Detected Aneurysms" class="max-w-full max-h-96 object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Results -->
+    <div class="mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Detection Details</h3>
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size (mm)</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Confidence</th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">1</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">MCA Bifurcation</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5.2 x 4.8</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                96.7%
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                Needs Review
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">2</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">ACA</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3.1 x 2.9</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                92.1%
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                Needs Review
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">3</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Basilar Tip</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">7.5 x 6.8</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                87.3%
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                Critical
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3D Visualization -->
+    <div class="bg-gray-50 p-6 rounded-lg mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold text-gray-900">3D Visualization</h3>
+            <div class="flex space-x-2">
+                <button class="p-2 rounded-md bg-white shadow-sm text-gray-500 hover:bg-gray-100">
+                    <i class="fas fa-rotate"></i>
+                </button>
+                <button class="p-2 rounded-md bg-white shadow-sm text-gray-500 hover:bg-gray-100">
+                    <i class="fas fa-arrows-rotate"></i>
+                </button>
+                <button class="p-2 rounded-md bg-white shadow-sm text-gray-500 hover:bg-gray-100">
+                    <i class="fas fa-layer-group"></i>
+                </button>
+            </div>
+        </div>
+        <div class="bg-gray-200 rounded-md h-96 flex items-center justify-center">
+            <p class="text-gray-500">3D Visualization will be displayed here</p>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+                Recommendations
+            </h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                Based on the analysis of the scan
+            </p>
+        </div>
+        <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
+            <dl class="sm:divide-y sm:divide-gray-200">
+                <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                    <dt class="text-sm font-medium text-gray-500">
+                        Urgency Level
+                    </dt>
+                    <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                            High Priority - Immediate Attention Recommended
+                        </span>
+                    </dd>
+                </div>
+                <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                    <dt class="text-sm font-medium text-gray-500">
+                        Suggested Actions
+                    </dt>
+                    <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Consult with a neurosurgeon or interventional radiologist immediately</li>
+                            <li>Consider CTA or DSA for further evaluation</li>
+                            <li>Monitor for symptoms of rupture (severe headache, nausea, vision changes)</li>
+                            <li>Follow-up imaging recommended in 3 months</li>
+                        </ul>
+                    </dd>
+                </div>
+                <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                    <dt class="text-sm font-medium text-gray-500">
+                        Notes
+                    </dt>
+                    <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                        The detected aneurysms show concerning features including size >7mm and irregular shape. The basilar tip aneurysm is particularly concerning due to its location and size. Immediate consultation with a specialist is strongly recommended.
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 3D viewer initialization would go here
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Results page loaded');
+        
+        // Example: Initialize 3D viewer when the tab is active
+        const view3DBtn = document.querySelector('button[data-tab="3d-view"]');
+        if (view3DBtn) {
+            view3DBtn.addEventListener('click', function() {
+                // Initialize 3D viewer
+                console.log('Initializing 3D viewer...');
+            });
+        }
+        
+        // Handle export functionality
+        const exportBtn = document.querySelector('button:has(.fa-download)');
+        if (exportBtn) {
+            exportBtn.addEventListener('click', function() {
+                alert('Export functionality will be implemented here');
+                // In a real app, this would generate and download a PDF report
+            });
+        }
+    });
+</script>
+{% endblock %}

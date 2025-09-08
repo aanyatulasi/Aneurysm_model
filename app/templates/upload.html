@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md p-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">Upload Medical Scans</h2>
+    
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+        <div class="flex">
+            <div class="flex-shrink-0">
+                <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+            </div>
+            <div class="ml-3">
+                <p class="text-sm text-blue-700">
+                    Please upload DICOM (.dcm) or NIfTI (.nii, .nii.gz) files for analysis. 
+                    For best results, ensure the scans are properly formatted and of good quality.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mb-6" id="drop-area">
+        <div class="space-y-4">
+            <div class="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-cloud-upload-alt text-blue-500 text-2xl"></i>
+            </div>
+            <p class="text-gray-600">Drag and drop your files here or</p>
+            <label for="file-upload" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 cursor-pointer">
+                <i class="fas fa-folder-open mr-2"></i>
+                Browse Files
+            </label>
+            <input id="file-upload" name="file-upload" type="file" class="sr-only" multiple accept=".dcm,.nii,.nii.gz">
+            <p class="text-xs text-gray-500">DICOM (.dcm), NIfTI (.nii, .nii.gz) up to 1GB</p>
+        </div>
+    </div>
+
+    <div id="file-list" class="mb-6 hidden">
+        <h3 class="text-lg font-medium text-gray-900 mb-3">Selected Files</h3>
+        <ul class="border border-gray-200 rounded-md divide-y divide-gray-200" id="selected-files">
+            <!-- Files will be listed here -->
+        </ul>
+    </div>
+
+    <div class="flex justify-end">
+        <button type="button" id="process-btn" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            <i class="fas fa-cog fa-spin mr-2 hidden" id="spinner"></i>
+            Process Scans
+        </button>
+    </div>
+</div>
+
+<!-- Processing Modal -->
+<div id="processing-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+        <div class="flex items-center">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mr-3"></div>
+            <h3 class="text-lg font-medium text-gray-900">Processing Scans</h3>
+        </div>
+        <div class="mt-4">
+            <p class="text-sm text-gray-500">Please wait while we process your scans. This may take a few minutes.</p>
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+                <div class="bg-blue-600 h-2.5 rounded-full" style="width: 0%" id="progress-bar"></div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 text-right" id="progress-text">0% Complete</p>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+    // File upload handling
+    const dropArea = document.getElementById('drop-area');
+    const fileInput = document.getElementById('file-upload');
+    const fileList = document.getElementById('file-list');
+    const selectedFilesList = document.getElementById('selected-files');
+    const processBtn = document.getElementById('process-btn');
+    const processingModal = document.getElementById('processing-modal');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const spinner = document.getElementById('spinner');
+    
+    let files = [];
+
+    // Prevent default drag behaviors
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, preventDefaults, false);
+        document.body.addEventListener(eventName, preventDefaults, false);
+    });
+
+    // Highlight drop area when item is dragged over it
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropArea.addEventListener(eventName, highlight, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    // Handle dropped files
+    dropArea.addEventListener('drop', handleDrop, false);
+    fileInput.addEventListener('change', handleFiles, false);
+    processBtn.addEventListener('click', processFiles);
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    function highlight() {
+        dropArea.classList.add('border-blue-500', 'bg-blue-50');
+    }
+
+    function unhighlight() {
+        dropArea.classList.remove('border-blue-500', 'bg-blue-50');
+    }
+
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const newFiles = [...dt.files];
+        handleNewFiles(newFiles);
+    }
+
+    function handleFiles() {
+        const newFiles = [...this.files];
+        handleNewFiles(newFiles);
+    }
+
+    function handleNewFiles(newFiles) {
+        // Filter for valid file types
+        const validFiles = newFiles.filter(file => {
+            const fileName = file.name.toLowerCase();
+            return fileName.endsWith('.dcm') || 
+                   fileName.endsWith('.nii') || 
+                   fileName.endsWith('.nii.gz');
+        });
+
+        if (validFiles.length === 0) {
+            alert('Please upload only DICOM (.dcm) or NIfTI (.nii, .nii.gz) files.');
+            return;
+        }
+
+        files = [...files, ...validFiles];
+        updateFileList();
+    }
+
+    function updateFileList() {
+        // Clear current list
+        selectedFilesList.innerHTML = '';
+        
+        if (files.length === 0) {
+            fileList.classList.add('hidden');
+            processBtn.disabled = true;
+            return;
+        }
+        
+        fileList.classList.remove('hidden');
+        processBtn.disabled = false;
+        
+        // Add files to list
+        files.forEach((file, index) => {
+            const listItem = document.createElement('li');
+            listItem.className = 'pl-3 pr-4 py-3 flex items-center justify-between text-sm';
+            
+            listItem.innerHTML = `
+                <div class="w-0 flex-1 flex items-center">
+                    <i class="fas fa-file-medical text-gray-400 flex-shrink-0 h-5 w-5"></i>
+                    <span class="ml-2 flex-1 w-0 truncate">${file.name}</span>
+                </div>
+                <div class="ml-4 flex-shrink-0">
+                    <span class="text-gray-500">${formatFileSize(file.size)}</span>
+                    <button type="button" class="ml-2 text-red-600 hover:text-red-800" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            selectedFilesList.appendChild(listItem);
+        });
+        
+        // Add event listeners to remove buttons
+        document.querySelectorAll('#selected-files button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                files.splice(index, 1);
+                updateFileList();
+            });
+        });
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    
+    function processFiles() {
+        if (files.length === 0) return;
+        
+        // Show processing modal
+        processingModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        processBtn.disabled = true;
+        spinner.classList.remove('hidden');
+        
+        // Simulate processing (replace with actual API call)
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.random() * 10;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                
+                // Simulate completion
+                setTimeout(() => {
+                    processingModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                    processBtn.disabled = false;
+                    spinner.classList.add('hidden');
+                    progressBar.style.width = '0%';
+                    progressText.textContent = '0% Complete';
+                    
+                    // Redirect to results page
+                    window.location.href = '/results';
+                }, 1000);
+            }
+            
+            // Update progress
+            progress = Math.min(progress, 100);
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${Math.round(progress)}% Complete`;
+        }, 300);
+        
+        // In a real app, you would upload files to the server here
+        // Example:
+        /*
+        const formData = new FormData();
+        files.forEach((file, index) => {
+            formData.append(`file${index}`, file);
+        });
+        
+        fetch('/api/process', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Handle response
+            processingModal.classList.add('hidden');
+            window.location.href = '/results';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while processing the files.');
+            processingModal.classList.add('hidden');
+        });
+        */
+    }
+</script>
+{% endblock %}
+{% endblock %}

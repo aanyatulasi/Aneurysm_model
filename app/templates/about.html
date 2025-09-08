@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md p-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">About Aneurysm Detection System</h2>
+    
+    <div class="prose max-w-none">
+        <p class="text-gray-600 mb-6">
+            The Aneurysm Detection System is an advanced medical imaging analysis platform designed to assist healthcare professionals 
+            in the early detection and analysis of cerebral aneurysms using state-of-the-art deep learning algorithms.
+        </p>
+        
+        <div class="mb-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Key Features</h3>
+            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                <li>Automated detection of cerebral aneurysms in DICOM and NIfTI formats</li>
+                <li>High-accuracy 3D visualization of detected aneurysms</li>
+                <li>Comprehensive analysis reports with detailed measurements</li>
+                <li>User-friendly interface for medical professionals</li>
+                <li>Secure patient data handling with HIPAA compliance</li>
+            </ul>
+        </div>
+        
+        <div class="mb-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Technology Stack</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-medium text-gray-900 mb-2">Backend</h4>
+                    <ul class="space-y-1 text-sm text-gray-600">
+                        <li>Python 3.8+</li>
+                        <li>FastAPI for high-performance API</li>
+                        <li>PyTorch for deep learning models</li>
+                        <li>NumPy & SciPy for scientific computing</li>
+                        <li>DICOM & NIfTI processing libraries</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-medium text-gray-900 mb-2">Frontend</h4>
+                    <ul class="space-y-1 text-sm text-gray-600">
+                        <li>Streamlit for interactive web interface</li>
+                        <li>JavaScript/HTML5 for visualization</li>
+                        <li>Three.js for 3D rendering</li>
+                        <li>Tailwind CSS for styling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">How It Works</h3>
+            <div class="space-y-6">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 bg-blue-100 rounded-full p-3 mr-4">
+                        <span class="text-blue-600 font-bold text-xl">1</span>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-900">Upload Medical Scans</h4>
+                        <p class="text-gray-600">Upload DICOM or NIfTI format brain scans through our secure web interface.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 bg-blue-100 rounded-full p-3 mr-4">
+                        <span class="text-blue-600 font-bold text-xl">2</span>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-900">Automated Analysis</h4>
+                        <p class="text-gray-600">Our deep learning models analyze the scans for potential aneurysms with high accuracy.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 bg-blue-100 rounded-full p-3 mr-4">
+                        <span class="text-blue-600 font-bold text-xl">3</span>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-900">Review Results</h4>
+                        <p class="text-gray-600">View detailed reports, 3D visualizations, and analysis of detected aneurysms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-blue-50 p-6 rounded-lg mb-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Disclaimer</h3>
+            <p class="text-gray-600 text-sm mb-4">
+                The Aneurysm Detection System is intended to assist healthcare professionals in the detection of cerebral aneurysms. 
+                It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your 
+                physician or other qualified health provider with any questions you may have regarding a medical condition.
+            </p>
+            <p class="text-gray-600 text-xs">
+                Last updated: September 2023
+            </p>
+        </div>
+        
+        <div class="border-t border-gray-200 pt-6">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Contact Us</h3>
+            <p class="text-gray-600 mb-4">
+                For support, questions, or feedback, please contact our team:
+            </p>
+            <ul class="space-y-2 text-gray-600">
+                <li class="flex items-center">
+                    <i class="fas fa-envelope mr-2 text-blue-600"></i>
+                    <a href="mailto:support@aneurysmdetect.com" class="text-blue-600 hover:underline">support@aneurysmdetect.com</a>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-phone-alt mr-2 text-blue-600"></i>
+                    <span>+1 (555) 123-4567</span>
+                </li>
+                <li class="flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2 text-blue-600"></i>
+                    <span>123 Medical Drive, San Francisco, CA 94107, USA</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

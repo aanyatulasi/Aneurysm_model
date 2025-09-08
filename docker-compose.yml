@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: aneurysm-detection
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app/uploads:/app/app/uploads
+      - ./app/results:/app/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ENVIRONMENT=production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+
+  # Uncomment the following section if you want to add a PostgreSQL database
+  # db:
+  #   image: postgres:13
+  #   container_name: aneurysm-db
+  #   restart: unless-stopped
+  #   environment:
+  #     - POSTGRES_USER=aneurysm_user
+  #     - POSTGRES_PASSWORD=your_secure_password
+  #     - POSTGRES_DB=aneurysm_db
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data/
+  #   ports:
+  #     - "5432:5432"
+
+# Uncomment if using PostgreSQL
+# volumes:
+#   postgres_data:
